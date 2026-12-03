@@ -42,7 +42,7 @@ jobs:
           strategy: upgrade
 
       - name: Create Git Tag
-        if: steps.publish.outputs.type != 'none'
+        if: steps.publish.outputs.id != ''
         run: |
           git tag "v${VERSION}"
           git push origin "v${VERSION}"
