@@ -29,9 +29,12 @@ jobs:
           node-version: 24.x
           registry-url: https://registry.npmjs.org
 
-      # Trusted publishing needs npm >= 11.5.1.
-      - name: Use npm 11
-        run: npm install -g npm@11
+      # Trusted publishing needs npm >= 11.5.1. Use the npm bundled with Node
+      # instead of installing one (nothing unpinned in the release job).
+      - name: Check npm version
+        run: |
+          npm --version
+          node -e "const [a,b,c]=process.argv[1].split('.').map(Number); if (a<11||(a===11&&(b<5||(b===5&&c<1)))) { console.error('npm >= 11.5.1 required for trusted publishing'); process.exit(1) }" "$(npm --version)"
 
       # The package is built from source here - nothing that was committed
       # pre-built gets published, and nothing is published if tests fail.
