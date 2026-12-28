@@ -30,7 +30,7 @@
     "node": ">=22.12.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@types/lunr": "2.3.7",
     "@types/node": "26.6.12",
     "serve": "14.2.8",
@@ -40,7 +40,7 @@
   "dependencies": {
     "cheerio": "1.2.0",
     "commander": "15.1.0",
-    "glob": "15.0.9",
+    "glob": "15.0.12",
     "lunr": "2.3.9",
     "lunr-languages": "1.24.0"
   },
